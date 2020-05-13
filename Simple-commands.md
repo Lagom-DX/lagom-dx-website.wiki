@@ -1,5 +1,5 @@
 # Install microk8s using multipass on windows
-## recomended mem is 8G and disk is 60G. Note disk cannot be increased later so make sure to start with large one. 
+## Recomended mem is 8G and disk is 60G. Note disk cannot be increased later so make sure to start with large one. 
 
 ``` 
 multipass launch 20.04 --name lagom-dx4 --mem 8G --disk 60G --cpus 4 
@@ -183,8 +183,27 @@ podman run -it --rm \
 
 
 ``` 
-
+## Busy box vs Ubuntu, BusyBox is faster
 ```
-docker -v /on/my/host/1:/on/the/container/1 \
-       -v /on/my/host/2:/on/the/container/2 \
+time podman run -it --rm  \
+  -v /home/kiran/workspace:/home/sbtuser/workspace \
+  -v /home/kiran/.ivy2:/home/sbtuser/.ivy2 \
+  busybox \
+  ls /home/sbtuser/workspace
+
+real    0m2.358s
+user    0m0.580s
+sys     0m1.272s
+
+time podman run -it --rm  \
+  -v /home/kiran/workspace:/home/sbtuser/workspace \
+  -v /home/kiran/.ivy2:/home/sbtuser/.ivy2 \
+  ubuntu:20.04 \
+  ls /home/sbtuser/workspace
+
+real    0m0.837s
+user    0m0.130s
+sys     0m0.360s
+
+
 ```
