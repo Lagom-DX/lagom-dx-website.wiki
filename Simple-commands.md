@@ -85,10 +85,19 @@ subjects:
 
 ```
 
-## Find the kube admin token
+## Find the kube admin token option one
 ```
 token=$(microk8s kubectl -n kube-system get secret | grep kubeadmin-token | cut -d " " -f1)
 microk8s kubectl -n kube-system describe secret $token
+```
+## Find the kube admin token option two
+```
+kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep kubeadmin | awk '{print $1}')
+
+```
+## Find the kube admin token option three
+```
+ kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep kubeadmin | awk '{print $1}') | grep token: | awk '{print $2}'
 ```
 
 ## Ultimate guide to dashboard
