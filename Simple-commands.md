@@ -40,13 +40,13 @@ multipass exec lagom-dx4 -- sudo sudo chown -f -R kiran ~/.kube
 multipass exec lagom-dx4 -- /snap/bin/microk8s.status
 ```
 
-## Enable dashboard 
-Following commands should be executed in the ssh terminal.
 ### Find your ip address 
 ```
 multipass info lagom-dx4 | grep IPv4 | awk '{ print $2 }'
 ```
 
+## Enable dashboard 
+Following commands should be executed in the ssh terminal.
 ```
 microk8s.enable dns dashboard rbac registry
 alias kubectl='microk8s kubectl'
