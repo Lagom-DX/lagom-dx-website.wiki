@@ -31,3 +31,22 @@ kiran@lagom-dx4:~/workspace/playapp/play-scala-seed$ curl localhost:9000
 <h1>Welcome</h1><p>Your new application is ready.</p>kiran@lagom-dx4:~/workspace/playapp/play-scala-seed$
 
 ```
+
+## Build image using buildah
+```
+HOST_WORKSPACE=/home/kiran/workspace/play-scala-macwire-di-example/target/universal/app ;\
+podman run -it --rm  \
+-v /home/kiran/workspace/play-scala-macwire-di-example/target/universal/app:/workspace \
+buildah/buildah /bin/sh -c    "bash" 
+
+container=$(buildah from adoptopenjdk:11-jre-openj9)
+buildah copy $container hello-2.10.tar.gz /tmp/hello-2.10.tar.gz
+buildah copy $container 'play-scala-macwire-di-example-2.8.x' '/app/play-scala-macwire-di-example-2.8.x'
+buildah config --workingdir /app/play-scala-macwire-di-example-2.8.x $container
+buildah config --label maintainer="Kiran Kumar <gmkumar2005@gmail.com>" $container
+buildah config --entrypoint "bin/play-scala-macwire-di-example" $container
+buildah commit --format docker $container registry.192.168.23.31.nip.io/play-demo/greeting:latest
+
+
+
+```

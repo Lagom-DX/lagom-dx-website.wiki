@@ -97,7 +97,7 @@ kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | gre
 ```
 ## Find the kube admin token option three
 ```
- kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep kubeadmin | awk '{print $1}') | grep token: | awk '{print $2}'
+kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep kubeadmin | awk '{print $1}') | grep token: | awk '{print $2}'
 ```
 
 ## Ultimate guide to dashboard
@@ -214,5 +214,16 @@ real    0m0.837s
 user    0m0.130s
 sys     0m0.360s
 
+
+```
+## kube config sync 
+```
+microk8s.kubectl config view --raw > $HOME/.kube/config
+
+```
+
+## Expose kubernetes-dashboard using ingress
+```
+WIP
 
 ```

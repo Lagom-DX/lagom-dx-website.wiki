@@ -50,7 +50,7 @@ NAME              CLASS    HOSTS                              ADDRESS     PORTS 
 example-ingress   <none>   hello-world.192.168.23.31.nip.io   127.0.0.1   80      38s
 
 ```
-## Vrify ingress traffic
+## Verify ingress traffic
 ```
 curl hello-world.192.168.23.31.nip.io
 ```
@@ -60,5 +60,13 @@ Output:
 Hello, world!
 Version: 1.0.0
 Hostname: web-6785d44d5-gf85z
+
+```
+## setup ingree for registry
+
+``` 
+podman pull gcr.io/google-samples/hello-app:1.0
+podman -t gcr.io/google-samples/hello-app:1.0 registry.192.168.23.31.nip.io/hello-app:1.0
+podman push registry.192.168.23.31.nip.io/hello-app:1.0
 
 ```

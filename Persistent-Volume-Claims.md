@@ -1,6 +1,6 @@
 # Create PVC
 
-[How to setup MicroK8s with RBAC and Storage](https://www.igy.cx/posts/setup-microk8s-rbac-storage/#create-a-persistent-volume)
+The original link [How to setup MicroK8s with RBAC and Storage](https://www.igy.cx/posts/setup-microk8s-rbac-storage/#create-a-persistent-volume)
 
 
 
@@ -111,5 +111,21 @@ $ kubectl get persistentvolumes
 NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                               STORAGECLASS        REASON   AGE
 pvc-26f88383-cd5d-4925-9327-468d8ead0dea   5G         RWO            Delete           Bound    default/tektoncd-volume-claim       tektoncd-class               74m
 pvc-f1df910e-7837-4ad2-876b-2aa22236bb41   20Gi       RWX            Delete           Bound    container-registry/registry-claim   microk8s-hostpath            14h
+
+```
+## Check available persistent volumes and storage classes with the commands below:
+
+```
+kubectl get pv
+kubectl get storageclasses
+```
+
+## PVC for tetkoncd
+
+```
+kubectl create configmap config-artifact-pvc \
+                         --from-literal=size=10Gi \
+                         --from-literal=storageClassName=tektoncd-class \
+                         -o yaml -n tekton-pipelines | kubectl replace -f -
 
 ```
