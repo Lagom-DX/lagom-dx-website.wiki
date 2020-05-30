@@ -60,6 +60,8 @@ OR
 
 nohup /snap/bin/microk8s kubectl port-forward -n kube-system service/kubernetes-dashboard 10443:443 --address 0.0.0.0 &
 
+nohup /snap/bin/microk8s kubectl port-forward -n kube-system service/kubernetes-dashboard 10443:443 --address 0.0.0.0 > /home/kiran/proxylogs/dashboard.out &
+
 microk8s kubectl edit deployment/kubernetes-dashboard --namespace=kube-system
 kubectl create serviceaccount kubeadmin -n kube-system
 kubectl create clusterrolebinding kubeadmin --clusterrole=cluster-admin --serviceaccount=kube-system:kubeadmin
@@ -126,10 +128,10 @@ sudo apt-get -qq -y install buildah
 ## sbt scala java with graalvm
 
 ```
-podman run -it --rm hseeberger/scala-sbt:graalvm-ce-20.0.0-java11_1.3.10_2.13.2 java  -version
-podman run -it --rm hseeberger/scala-sbt:graalvm-ce-20.0.0-java11_1.3.10_2.13.2 scala  -version
-podman run -it --rm hseeberger/scala-sbt:graalvm-ce-20.0.0-java11_1.3.10_2.13.2 sbt  -version
-podman run -it --rm hseeberger/scala-sbt:graalvm-ce-20.0.0-java11_1.3.10_2.13.2 /bin/sh -c "(cd / && pwd)"
+podman run -it --rm docker.io/hseeberger/scala-sbt:graalvm-ce-20.0.0-java11_1.3.10_2.13.2 java  -version
+podman run -it --rm docker.io/hseeberger/scala-sbt:graalvm-ce-20.0.0-java11_1.3.10_2.13.2 scala  -version
+podman run -it --rm docker.io/hseeberger/scala-sbt:graalvm-ce-20.0.0-java11_1.3.10_2.13.2 sbt  -version
+podman run -it --rm docker.io/hseeberger/scala-sbt:graalvm-ce-20.0.0-java11_1.3.10_2.13.2 /bin/sh -c "(cd / && pwd)"
 podman run -it --rm --mount=type=bind,source=.,destination=/root/workspace hseeberger/scala-sbt:graalvm-ce-20.0.0-java11_1.3.10_2.13.2 /bin/sh -c "(cd workspace && pwd && ls)"
 
 podman run -it --rm --mount=type=bind,source=.,destination=/root/workspace hseeberger/scala-sbt:graalvm-ce-20.0.0-java11_1.3.10_2.13.2 /bin/sh -c "cd /root/workspace && /root/workspace/build.sh"
