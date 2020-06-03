@@ -6,7 +6,7 @@ Connection string for Confluent Kafka:
   idaas-kafka-oss-cp-zookeeper-0.idaas-kafka-oss-cp-zookeeper-headless:2181,idaas-kafka-oss-cp-zookeeper-1.idaas-kafka-oss-cp-zookeeper-headless:2181,...
 
 To connect from a client pod:
-
+```
 1. Deploy a zookeeper client pod with configuration:
 
     apiVersion: v1
@@ -82,7 +82,7 @@ echo "$MESSAGE" | kafka-console-producer --broker-list idaas-kafka-oss-cp-kafka-
 kafka-console-consumer --bootstrap-server idaas-kafka-oss-cp-kafka-headless:9092 --topic idaas-kafka-oss-topic --from-beginning --timeout-ms 2000 --max-messages 1   | grep "$MESSAGE"
 kafka-console-consumer --bootstrap-server idaas-kafka-oss-cp-kafka-headless:9092 --topic idaas-kafka-oss-topic --from-beginning 
 
-
+```
 helm upgrade -i kafdrop chart --set image.tag=latest \
     --set kafka.brokerConnect=kafka-oss-cp-kafka-headless:9092 \
     --set server.servlet.contextPath="/" \
